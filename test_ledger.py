@@ -44,11 +44,11 @@ class RenewalTests(unittest.TestCase):
 
     def test_invalid_facts(self):
         for bad in (
-            dict(price="NaN"),
-            dict(price="-1"),
-            dict(due="2028-02-30"),
-            dict(notice=-1),
-            dict(currency="EU"),
+            {"price": "NaN"},
+            {"price": "-1"},
+            {"due": "2028-02-30"},
+            {"notice": -1},
+            {"currency": "EU"},
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 replace(self.example, **bad)
@@ -71,6 +71,8 @@ class RenewalTests(unittest.TestCase):
         self.assertIn(self.example, self.ledger.read().values())
 
     def test_invalid_import_is_atomic(self):
+        with self.assertRaises(TypeError):
+            self.ledger.load("{}")
         self.ledger.save(self.example)
         text = self.ledger.export()
         self.ledger.remove(1)

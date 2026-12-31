@@ -124,7 +124,7 @@ class Ledger:
     def load(self, raw):
         items = json.loads(raw)
         if not isinstance(items, list):
-            raise ValueError("Expected an NBS Subscriptions JSON list.")
+            raise TypeError("Expected an NBS Subscriptions JSON list.")
         plans = [Plan(**item) for item in items]
         count = 0
         with self.db:
