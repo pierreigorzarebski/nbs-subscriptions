@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-subscriptions",
+  "name": "Subscriptions",
+  "version": "0.1.0",
+  "summary": "Track renewal dates, reminders and yearly costs."
+}
